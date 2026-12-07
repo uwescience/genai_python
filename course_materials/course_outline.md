@@ -29,32 +29,42 @@ This document provides brief descriptions of the content of episodes (a teaching
    1. Setup
       1. Set up in VSCode
       2. ``git`` best practices (e.g., separate branch; use diff)
-   2. Problem addressed: data cleansing
-      1. Display survey results and issues with city, state, zipcode
-   3. Coding task
-      1. Complete partial implementation
-      2. AI code review
-      3. AI improvements
+   2. Orientation on draft_clean_survey.py
+      1. Structure
+      2. Flow
+      3. ``normalize_state``
+      4. debugger
+   3. Exercises
+      1. Write code for "TODO 1" and "TODO 2" in ``normalize_state``.
+      2. Try running the program: ``python -m src.draft_clean_survey``
+      3. Any errors? What fixes required.
+      4. AI code review: "Please review my changes to @draft_clean_state.py"
+      5. Try running the program: ``python -m src.draft_clean_survey``
+      6. Repond to the recommendations
+      7. Ask AI to fix the remaining TODOs.
 
 4. AI-Assisted implementation of unit tests
-   1. What is a test?
-   2. Writing manual tests.
-   3. Tests for data cleansing
-      1. Examples of cases
-   4. Considerations for tests: coverage, not "brittle", robust (not "flakey"), computationally efficient
-   5. Test generation
-   6. Reviewing/modifying tests
-   7. When to modify tests and when to re-generate tests.
+   1. Theory of software testing
+      1. A test is a boolean evaluation that is False if there is an error
+      2. Write 2 tests for the correctness of state names
+      3. Testing with pytest
+      4. Considerations for tests: coverage, not "brittle", robust (not "flakey"), computationally efficient
+   2. AI generation of tests
+      1. AI tests for ``normalize_state``. 
+   3. Issues with AI generated tests
 
 5. Assisted small feature implementation
    1. Scope: function/method or small refactor
-   2. Problem: Two level DataFrame: (a) question, (b) count of each response and none
+   2. Problem: Two level CSV file: (a) question, (b) count of each response and none
    3. Write a python application that takes as arguments the input and output file and provides status update on progress
    4. Have AI review your implementation
    5. AI writes tests
 
 6. Assists for large feature: Part 1
    1. Scope: Sentiment analysis of customer comments with colorized plot of trend by state in the US
+      1. What is sentiment analysis and how it works programmatically.
+      2. Aggregating sentimemnt, like across zipcodes
+      3. Why do sentiment analysis algorithmically instead of via LLM: (a) deterministic, (b) cost, (c) pedagogy.
    2. Application: point to directory of survey results
    3. Write specification
       1. What we want

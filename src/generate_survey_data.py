@@ -9,32 +9,32 @@ random.seed(42)
 OUT = sys.argv[1]
 
 Q7 = ["taste", "ingredient_quality", "price_value", "variety", "packaging",
-      "availability", "freshness", "healthier_options", "ethical_sourcing",
-      "customer_service"]
+        "availability", "freshness", "healthier_options", "ethical_sourcing",
+        "customer_service"]
 Q11 = ["milk_bars", "dark_bars", "white", "truffles", "gift_boxes", "nuts_fruit",
-       "seasonal", "reduced_sugar", "vegan", "single_origin", "baking", "drinks"]
+        "seasonal", "reduced_sugar", "vegan", "single_origin", "baking", "drinks"]
 Q12 = ["more_dark", "reduced_sugar_line", "vegan_line", "functional",
-       "bold_flavors", "smaller_packs", "single_origin", "custom_gift_boxes",
-       "subscription", "fair_trade"]
+        "bold_flavors", "smaller_packs", "single_origin", "custom_gift_boxes",
+        "subscription", "fair_trade"]
 Q17 = ["taste", "price_value", "variety", "healthier", "ethical",
-       "packaging_gift", "availability", "promotions"]
+        "packaging_gift", "availability", "promotions"]
 COMPARE = ["Much worse", "Somewhat worse", "About the same",
-           "Somewhat better", "Much better", "Don't know"]
+        "Somewhat better", "Much better", "Don't know"]
 
 COLUMNS = (
     ["respondent_id", "submitted_at", "q1_last_purchase", "q2_chocolate_frequency",
-     "q3_purchase_change", "q4_reasons_less", "q4_other", "q5_channels",
-     "q5_other", "q6_occasions"]
+    "q3_purchase_change", "q4_reasons_less", "q4_other", "q5_channels",
+    "q5_other", "q6_occasions"]
     + [f"q7_{a}" for a in Q7]
     + ["q8_quality_change", "q9_value_change", "q10_nps"]
     + [f"q11_any_{c}" for c in Q11] + [f"q11_wonder_{c}" for c in Q11]
     + [f"q12_{o}" for o in Q12]
     + ["q13_wish_product", "q14_too_cheap", "q14_bargain", "q14_getting_expensive",
-       "q14_too_expensive", "q15_competitors", "q15_other", "q16_most_often",
-       "q17_brand"]
+    "q14_too_expensive", "q15_competitors", "q15_other", "q16_most_often",
+    "q17_brand"]
     + [f"q17_{a}" for a in Q17]
     + ["q18_main_reason", "q19_purchase_intent", "q20_one_change", "q21_age",
-       "q22_city", "q23_state", "q24_zip", "q25_comments"]
+    "q22_city", "q23_state", "q24_zip", "q25_comments"]
 )
 
 # Hand-written profiles. mood: -1 unhappy, 0 neutral, 1 happy.
