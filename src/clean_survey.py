@@ -23,6 +23,12 @@ CITY_COL = "q22_city"
 STATE_COL = "q23_state"
 ZIP_COL = "q24_zip"
 ISSUES_COL = "location_issues"
+ORIG_STATE_COL = "original_state"
+UPDATED_STATE_COL = "updated_state"
+EXPECTED_STATE_COL = "expected_state"
+IS_CORRECTED_COL = "Correct?"
+
+IS_DEBUG_STATE_COL = True  # set to True for output specific for debugging state name
 
 STATE_NAMES = {
     "ALABAMA": "AL", "ALASKA": "AK", "ARIZONA": "AZ", "ARKANSAS": "AR",
@@ -68,9 +74,13 @@ def normalize_state(state):
     key = state.upper()
     if key in STATE_CODES:
         return key
-    if key in STATE_NAMES:
+    # TODO: 1. Substitute abbreviation for full state namees:
+    """ if key in STATE_NAMES:
         return STATE_NAMES[key]
-    # TODO: handle common abbreviations that are not USPS codes
+    abbreviations = {"Calif.": "CA", "MASS.": "MA", "Penn.": "PA"}
+    if key in abbreviations:
+        return abbreviations[key] """
+    # TODO: 2. Handle common abbreviations that are not USPS codes
     #       (e.g., "Calif.", "Mass.", "Penn.").
     return state
 
@@ -81,7 +91,7 @@ def normalize_city(city):
     Returns the empty string for an empty input.
     """
     city = clean_text(city)
-    # TODO: correct common misspellings
+    # TODO: 3. Correct common misspellings
     #       (e.g., "San Fransisco" -> "San Francisco", "Seatle" -> "Seattle").
     return city.title()
 
@@ -97,7 +107,7 @@ def normalize_zip(zip_code):
       - Returns the empty string for an empty input.
       - Returns the input unchanged if it still is not five digits.
     """
-    # TODO: implement the rules in the docstring.
+    # TODO: 4: Implement the rules in the docstring.
     return clean_text(zip_code)
 
 
@@ -109,7 +119,7 @@ def fix_swapped_city_state(city, state):
     The values are swapped only when ``city`` is a valid state and
     ``state`` is not.
     """
-    # TODO: implement the swap.
+    # TODO: 5. implement the swap.
     return city, state
 
 
@@ -130,9 +140,8 @@ def find_issues(city, state, zip_code):
             issues.append(f"missing {name}")
     if state and state not in STATE_CODES:
         issues.append(f"invalid state '{state}'")
-    if zip_code and not (len(zip_code) == 5 and zip_code.isdigit()):
-        issues.append(f"invalid zip '{zip_code}'")
-    # TODO: flag a ZIP code that does not belong to the state, using the
+    # TODO: 6. Find zipcodes that are not five digits
+    # TODO: 7. flag a ZIP code that does not belong to the state, using the
     #       first digit or first three digits of the ZIP
     #       (e.g., "90210" is in CA, so it does not match "OH").
     return issues
@@ -169,11 +178,19 @@ def main(argv=None):
 
     # Read every column as text so ZIP codes keep their leading zeros.
     df = pd.read_csv(args.input_csv, dtype=str, keep_default_na=False)
-    cleansed = cleanse(df)
-    cleansed.to_csv(args.output_csv, index=False)
-
-    n_issues = (cleansed[ISSUES_COL] != "").sum()
-    print(f"Cleansed {len(cleansed)} rows; {n_issues} rows have location issues.")
+    clean_df = cleanse(df)
+    if IS_DEBUG_STATE_COL:
+        clean_df[ORIG_STATE_COL] = df[STATE_COL]  # for debugging
+        s_corrected = clean_df[STATE_COL] == clean_df[EXPECTED_STATE_COL]
+        clean_df[IS_CORRECTED_COL] = s_corrected
+        selected_columns = [ORIG_STATE_COL, STATE_COL, EXPECTED_STATE_COL, IS_CORRECTED_COL]
+        clean_df = clean_df[selected_columns]
+        clean_df = clean_df.rename(columns={STATE_COL: UPDATED_STATE_COL})  # type: ignore
+    #
+    else:
+        num_issues = (clean_df[ISSUES_COL] != "").sum()
+        print(f"Cleansed {len(clean_df)} rows; {num_issues} rows have location issues.")
+    clean_df.to_csv(args.output_csv, index=False)
     print(f"Wrote {args.output_csv}")
     return 0
 

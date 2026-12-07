@@ -68,10 +68,10 @@ def normalize_state(state):
     key = state.upper()
     if key in STATE_CODES:
         return key
-    # TODO: 1. Substitute abbreviation for full state name
-    # TODO: 2. Handle common abbreviations that are not USPS codes
+    if key in STATE_NAMES:
+        return STATE_NAMES[key]
+    # TODO: handle common abbreviations that are not USPS codes
     #       (e.g., "Calif.", "Mass.", "Penn.").
-    import pdb; pdb.set_trace()
     return state
 
 
@@ -81,7 +81,7 @@ def normalize_city(city):
     Returns the empty string for an empty input.
     """
     city = clean_text(city)
-    # TODO: 3. Correct common misspellings
+    # TODO: correct common misspellings
     #       (e.g., "San Fransisco" -> "San Francisco", "Seatle" -> "Seattle").
     return city.title()
 
@@ -97,7 +97,7 @@ def normalize_zip(zip_code):
       - Returns the empty string for an empty input.
       - Returns the input unchanged if it still is not five digits.
     """
-    # TODO: 4: Implement the rules in the docstring.
+    # TODO: implement the rules in the docstring.
     return clean_text(zip_code)
 
 
@@ -109,7 +109,7 @@ def fix_swapped_city_state(city, state):
     The values are swapped only when ``city`` is a valid state and
     ``state`` is not.
     """
-    # TODO: 5. implement the swap.
+    # TODO: implement the swap.
     return city, state
 
 
@@ -130,8 +130,9 @@ def find_issues(city, state, zip_code):
             issues.append(f"missing {name}")
     if state and state not in STATE_CODES:
         issues.append(f"invalid state '{state}'")
-    # TODO: 6. Find zipcodes that are not five digits
-    # TODO: 7. flag a ZIP code that does not belong to the state, using the
+    if zip_code and not (len(zip_code) == 5 and zip_code.isdigit()):
+        issues.append(f"invalid zip '{zip_code}'")
+    # TODO: flag a ZIP code that does not belong to the state, using the
     #       first digit or first three digits of the ZIP
     #       (e.g., "90210" is in CA, so it does not match "OH").
     return issues
