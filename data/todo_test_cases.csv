@@ -1,0 +1,46 @@
+case_id,todo,description,q22_city,q23_state,q24_zip,expected_city,expected_state,expected_zip,expected_issue
+T001,0,correct as-is,Seattle,WA,98103,Seattle,WA,98103,
+T002,0,correct as-is,Austin,TX,78704,Austin,TX,78704,
+T003,0,correct as-is,Boston,MA,2134,Boston,MA,02134,
+T004,0,correct as-is,Des Moines,IA,50309,Des Moines,IA,50309,
+T005,0,correct as-is,San Francisco,CA,94110,San Francisco,CA,94110,
+T006,0,correct as-is,Chicago,IL,60614,Chicago,IL,60614,
+T007,0,correct as-is,Hartford,CT,06103,Hartford,CT,06103,
+T008,0,correct as-is,Salt Lake City,UT,84101,Salt Lake City,UT,84101,
+T009,0,correct as-is,Atlanta,GA,30309,Atlanta,GA,30309,
+T010,0,correct as-is,Burlington,VT,05401,Burlington,VT,05401,
+T011,1,full state name,Portland,Oregon,97214,Portland,OR,97214,
+T012,1,full state name (lowercase),Newark,new jersey,07102,Newark,NJ,07102,
+T013,1,full state name (uppercase),Springfield,ILLINOIS,62701,Springfield,IL,62701,
+T014,1,full state name (two words),Raleigh,North Carolina,27601,Raleigh,NC,27601,
+T015,1,full state name (three words),Washington,District of Columbia,20001,Washington,DC,20001,
+T016,2,non-USPS abbreviation,Sacramento,Calif.,95818,Sacramento,CA,95818,
+T017,2,non-USPS abbreviation,Cambridge,Mass.,02139,Cambridge,MA,02139,
+T018,2,non-USPS abbreviation,Pittsburgh,Penn.,15222,Pittsburgh,PA,15222,
+T019,2,non-USPS abbreviation,Orlando,Fla.,32801,Orlando,FL,32801,
+T020,2,non-USPS abbreviation,Houston,Tex.,77002,Houston,TX,77002,
+T021,3,misspelled city,San Fransisco,CA,94103,San Francisco,CA,94103,
+T022,3,misspelled city,Seatle,WA,98101,Seattle,WA,98101,
+T023,3,misspelled city,Philadephia,PA,19103,Philadelphia,PA,19103,
+T024,3,misspelled city,Cincinatti,OH,45202,Cincinnati,OH,45202,
+T025,3,misspelled city,Tuscon,AZ,85701,Tucson,AZ,85701,
+T026,4,ZIP+4 code,Des Moines,IA,50309-2210,Des Moines,IA,50309,
+T027,4,ZIP+4 code,Portland,OR,97214-1234,Portland,OR,97214,
+T028,4,leading zero dropped,Boston,MA,2134,Boston,MA,2134,
+T029,4,leading zero dropped,Hartford,CT,6103,Hartford,CT,06103,
+T030,4,letter O instead of zero,Denver,CO,8O205,Denver,CO,80205,
+T031,5,city and state swapped,NY,Buffalo,14202,Buffalo,NY,14202,
+T032,5,city and state swapped,CA,Los Angeles,90012,Los Angeles,CA,90012,
+T033,5,city and state swapped,TX,Dallas,75201,Dallas,TX,75201,
+T034,5,city and state swapped,FL,Miami,33137,Miami,FL,33137,
+T035,5,city and state swapped,WA,Spokane,99201,Spokane,WA,99201,
+T036,6,ZIP has letters,Seattle,WA,ABCDE,Seattle,WA,ABCDE,invalid zip
+T037,6,ZIP too long,Austin,TX,787041,Austin,TX,787041,invalid zip
+T038,6,ZIP with a space,Chicago,IL,60 614,Chicago,IL,60 614,invalid zip
+T039,6,ZIP with a period,Atlanta,GA,30.309,Atlanta,GA,30.309,invalid zip
+T040,6,ZIP placeholder text,Miami,FL,N/A,Miami,FL,N/A,invalid zip
+T041,7,ZIP belongs to another state,Columbus,OH,90210,Columbus,OH,90210,zip does not match state
+T042,7,ZIP belongs to another state,Seattle,WA,10001,Seattle,WA,10001,zip does not match state
+T043,7,ZIP belongs to another state,Miami,FL,60614,Miami,FL,60614,zip does not match state
+T044,7,ZIP belongs to another state,Denver,CO,30309,Denver,CO,30309,zip does not match state
+T045,7,ZIP belongs to another state,Boston,MA,94110,Boston,MA,94110,zip does not match state
