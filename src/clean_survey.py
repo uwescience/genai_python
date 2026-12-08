@@ -75,11 +75,6 @@ def normalize_state(state):
     if key in STATE_CODES:
         return key
     # TODO: 1. Substitute abbreviation for full state namees:
-    """ if key in STATE_NAMES:
-        return STATE_NAMES[key]
-    abbreviations = {"Calif.": "CA", "MASS.": "MA", "Penn.": "PA"}
-    if key in abbreviations:
-        return abbreviations[key] """
     # TODO: 2. Handle common abbreviations that are not USPS codes
     #       (e.g., "Calif.", "Mass.", "Penn.").
     return state
