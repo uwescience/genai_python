@@ -16,6 +16,7 @@ so that the program fixes all of the problems in the sample data.
 
 import argparse
 import sys
+from typing import Optional
 
 import pandas as pd  # type: ignore
 
@@ -51,18 +52,28 @@ STATE_NAMES = {
 STATE_CODES = set(STATE_NAMES.values())
 
 
-def clean_text(value):
+def clean_text(value: object) -> str:
     """Return ``value`` as a string with surrounding whitespace removed.
-
     Missing values (NaN or None) become the empty string.
+
+    Arguments:
+        ``value``: any value, typically a string read from a CSV cell.
+    Returns:
+        ``value`` converted to a string with leading and trailing whitespace
+        removed, or the empty string if ``value`` is missing.
     """
-    if value is None or pd.isna(value):
+    if value is None:
         return ""
     return str(value).strip()
 
 
-def normalize_state(state):
-    """Return the two-letter USPS code for ``state``.
+def normalize_state(state: str) -> str:
+    """Return the two-letter USPS code for ``state``. For example, return "WA" for "Washington".
+
+    Arguments:
+        ``state``: a string containing a two-letter code or a full state name.
+    Returns:
+        The two-letter USPS code for the state, or the input unchanged if it is not recognized.
 
     Accepts a two-letter code or a full state name, in any letter case
     (e.g., "tx", "Oregon"). Returns the empty string for an empty input.
@@ -86,10 +97,16 @@ def normalize_state(state):
     return state
 
 
-def normalize_city(city):
+def normalize_city(city: str) -> str:
     """Return ``city`` in title case (e.g., "austin" -> "Austin").
 
     Returns the empty string for an empty input.
+
+    Arguments:
+        ``city``: the city name as entered by the respondent.
+    Returns:
+        The city name with surrounding whitespace removed, in title case,
+        or the empty string if ``city`` is empty.
     """
     city = clean_text(city)
     # TODO: 3. Correct common misspellings
@@ -97,7 +114,7 @@ def normalize_city(city):
     return city.title()
 
 
-def normalize_zip(zip_code):
+def normalize_zip(zip_code: object) -> str:
     """Return ``zip_code`` as a five-digit string.
 
     Rules:
@@ -107,24 +124,38 @@ def normalize_zip(zip_code):
       - The letter "O" is treated as the digit zero ("8O205" -> "80205").
       - Returns the empty string for an empty input.
       - Returns the input unchanged if it still is not five digits.
+
+    Arguments:
+        ``zip_code``: the ZIP code as entered by the respondent (a string,
+            or a missing value).
+    Returns:
+        The five-digit ZIP code, the empty string if ``zip_code`` is empty,
+        or the input unchanged if it cannot be made into five digits.
     """
     # TODO: 4: Implement the rules in the docstring.
     return clean_text(zip_code)
 
 
-def fix_swapped_city_state(city, state):
+def fix_swapped_city_state(city: str, state: str) -> tuple[str, str]:
     """Return ``(city, state)``, swapping them if they were entered in the
     wrong fields.
 
     Example: city="NY", state="New York City" -> ("New York City", "NY").
     The values are swapped only when ``city`` is a valid state and
     ``state`` is not.
+
+    Arguments:
+        ``city``: the value entered in the city field.
+        ``state``: the value entered in the state field.
+    Returns:
+        A tuple ``(city, state)``, with the two values swapped if they were
+        entered in the wrong fields, otherwise unchanged.
     """
     # TODO: 5. implement the swap.
     return city, state
 
 
-def find_issues(city, state, zip_code):
+def find_issues(city: str, state: str, zip_code: str) -> list[str]:
     """Return a list of problems with a cleansed location.
 
     Checks:
@@ -132,10 +163,18 @@ def find_issues(city, state, zip_code):
         a respondent who skipped all three is not an issue).
       - State is not a valid USPS code.
       - ZIP code is not five digits.
+
+    Arguments:
+        ``city``: the cleansed city name.
+        ``state``: the cleansed state, ideally a two-letter USPS code.
+        ``zip_code``: the cleansed ZIP code.
+    Returns:
+        A list of issue descriptions (e.g., "missing zip",
+        "invalid state 'Calif.'"), or an empty list if there are none.
     """
     if city == "" and state == "" and zip_code == "":
         return []
-    issues = []
+    issues: list[str] = []
     for name, value in [("city", city), ("state", state), ("zip", zip_code)]:
         if value == "":
             issues.append(f"missing {name}")
@@ -148,9 +187,18 @@ def find_issues(city, state, zip_code):
     return issues
 
 
-def cleanse_row(row):
+def cleanse_row(row: pd.Series) -> pd.Series:
     """Return a copy of ``row`` with cleansed location fields and a
-    ``location_issues`` column."""
+    ``location_issues`` column.
+
+    Arguments:
+        ``row``: one survey response, with the city, state, and ZIP code
+            columns.
+    Returns:
+        A copy of ``row`` with cleansed city, state, and ZIP code values,
+        plus a ``location_issues`` entry listing the remaining problems,
+        separated by "; ".
+    """
     row = row.copy()
     city, state = fix_swapped_city_state(clean_text(row[CITY_COL]),
             clean_text(row[STATE_COL]))
@@ -162,15 +210,33 @@ def cleanse_row(row):
     return row
 
 
-def cleanse(df):
-    """Return a cleansed copy of the survey DataFrame ``df``."""
+def cleanse(df: pd.DataFrame) -> pd.DataFrame:
+    """Return a cleansed copy of the survey DataFrame ``df``.
+
+    Arguments:
+        ``df``: the survey responses, which must include the city, state,
+            and ZIP code columns.
+    Returns:
+        A new DataFrame with cleansed location fields and a
+        ``location_issues`` column.
+    Raises:
+        ValueError: if ``df`` is missing any of the location columns.
+    """
     missing = [c for c in (CITY_COL, STATE_COL, ZIP_COL) if c not in df.columns]
     if missing:
         raise ValueError(f"Input is missing columns: {', '.join(missing)}")
     return df.apply(cleanse_row, axis=1)
 
 
-def main(argv=None):
+def main(argv: Optional[list[str]] = None) -> int:
+    """Read a survey CSV, cleanse its location fields, and write the result.
+
+    Arguments:
+        ``argv``: the command-line arguments (input and output CSV paths).
+            If None, the arguments are read from ``sys.argv``.
+    Returns:
+        The process exit status (0 for success).
+    """
     parser = argparse.ArgumentParser(
         description="Cleanse city, state, and ZIP code in survey responses.")
     parser.add_argument("input_csv", help="path of the CSV file to cleanse")
