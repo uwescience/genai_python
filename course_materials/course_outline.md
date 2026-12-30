@@ -15,7 +15,7 @@ This document provides brief descriptions of the content of episodes (a teaching
       3. Design
       4. Tests
 
-2. Running Example and AI Warmup
+2. Basics of AI Assists
    1. Overview of "Wonder Chocolates"
    2. Review of LLM basics: prompts, tokens, contexxt
    3. "Vibe" design from Google forms.
