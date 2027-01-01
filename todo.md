@@ -1,5 +1,10 @@
 # Tasks and Issues
 
+## Slides
+
+1. Review course summary slides to fix what's changed.
+2. Need details of programming environment and LLM to use in class.
+
 ## Tasks
 
 1. Dataset with clean zipcodes, state and city
