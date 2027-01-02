@@ -2,4 +2,5 @@ pandas
 matplotlib
 numpy
 pytest
+pytest-cov
 mypy

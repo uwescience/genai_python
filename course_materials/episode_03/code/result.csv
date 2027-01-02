@@ -1,0 +1,21 @@
+case_id,todo,original_state,updated_state,expected_state,Correct?
+T001,0,WA,WA,WA,True
+T002,0,TX,TX,TX,True
+T003,0,MA,MA,MA,True
+T004,0,IA,IA,IA,True
+T005,0,CA,CA,CA,True
+T006,0,IL,IL,IL,True
+T007,0,CT,CT,CT,True
+T008,0,UT,UT,UT,True
+T009,0,GA,GA,GA,True
+T010,0,VT,VT,VT,True
+T011,1,Oregon,OR,OR,True
+T012,1,new jersey,NJ,NJ,True
+T013,1,ILLINOIS,IL,IL,True
+T014,1,North Carolina,NC,NC,True
+T015,1,District of Columbia,DC,DC,True
+T016,2,Calif.,Calif.,CA,False
+T017,2,Mass.,Mass.,MA,False
+T018,2,Penn.,Penn.,PA,False
+T019,2,Fla.,Fla.,FL,False
+T020,2,Tex.,Tex.,TX,False
